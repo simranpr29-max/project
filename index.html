@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simran | Portfolio</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0b3a46;
+            overflow-x: hidden;
+        }
+
+        /* ----- ❄ SNOWFLAKE STYLE ----- */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 20px;
+            opacity: 0.9;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 9999;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(110vh); }
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            margin: 0 15px;
+            color: #0077cc;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            color: #004a80;
+        }
+
+        .name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #005f73;
+        }
+
+        section {
+            padding: 60px 80px;
+        }
+
+        h2 {
+            color: #0077cc;
+        }
+
+        /* Calculator Style */
+        .calculator {
+            width: 260px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .display {
+            width: 100%;
+            padding: 15px;
+            font-size: 22px;
+            text-align: right;
+            border-radius: 5px;
+            border: 2px solid #0077cc;
+            margin-bottom: 10px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .buttons button {
+            height: 55px;
+            font-size: 20px;
+            background: #0077cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .buttons button:hover {
+            background: #005fa3;
+        }
+
+        .clear-btn {
+            grid-column: span 4;
+            background: #cc0000 !important;
+        }
+
+        /* Skills Section */
+        .skill-box {
+            background: white;
+            padding: 15px 20px;
+            margin: 8px 0;
+            border-left: 5px solid #0077cc;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 250px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <div class="name">Simran</div>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home">
+        <h2>Welcome to My Portfolio</h2>
+        <p>Hello! I'm <strong>Simran</strong>. This is my professional portfolio showcasing my work and projects.</p>
+        <p>I am a <strong>WEB DEVELOPER</strong>.</p>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>My Project: Calculator</h2>
+        <p>This is a simple calculator built with HTML, CSS, and JavaScript.</p>
+
+        <div class="calculator">
+            <input type="text" id="display" class="display" disabled>
+
+            <div class="buttons">
+                <button class="clear-btn" onclick="clearDisplay()">Clear</button>
+
+                <button onclick="press('7')">7</button>
+                <button onclick="press('8')">8</button>
+                <button onclick="press('9')">9</button>
+                <button onclick="press('*')">*</button>
+
+                <button onclick="press('4')">4</button>
+                <button onclick="press('5')">5</button>
+                <button onclick="press('6')">6</button>
+                <button onclick="press('-')">-</button>
+
+                <button onclick="press('1')">1</button>
+                <button onclick="press('2')">2</button>
+                <button onclick="press('3')">3</button>
+                <button onclick="press('+')">+</button>
+
+                <button onclick="press('0')">0</button>
+                <button onclick="press('/')">/</button>
+                <button onclick="press('.')">.</button>
+                <button onclick="calculate()">=</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section (NEW) -->
+    <section id="skills">
+        <h2>My Skills</h2>
+
+        <div class="skill-box">HTML</div>
+        <div class="skill-box">CSS</div>
+        <div class="skill-box">JavaScript</div>
+        <div class="skill-box">Web Designing</div>
+        <div class="skill-box">Responsive Layouts</div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <p>Email: simranpr29@gmail.com</p>
+    </section>
+
+    <!-- Calculator Script -->
+    <script>
+        function press(num) {
+            document.getElementById('display').value += num;
+        }
+
+        function calculate() {
+            let display = document.getElementById('display');
+            try {
+                display.value = eval(display.value);
+            } catch {
+                display.value = "Error";
+            }
+        }
+
+        function clearDisplay() {
+            document.getElementById('display').value = "";
+        }
+    </script>
+
+    <!-- REAL SNOWFALL SCRIPT -->
+    <script>
+        function createSnowflake() {
+            const snowflake = document.createElement("div");
+            snowflake.classList.add("snowflake");
+            snowflake.textContent = "❄";
+
+            snowflake.style.left = Math.random() * window.innerWidth + "px";
+            snowflake.style.animationDuration = (3 + Math.random() * 5) + "s";
+            snowflake.style.opacity = Math.random();
+            snowflake.style.fontSize = (10 + Math.random() * 20) + "px";
+
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 8000);
+        }
+
+        setInterval(createSnowflake, 150);
+    </script>
+
+</body>
+</html>
